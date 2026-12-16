@@ -1,0 +1,49 @@
+name: Plotter UNAL ESP32 ULN2003
+board: ESP32
+
+stepping:
+  engine: RMT
+  idle_ms: 255
+  pulse_us: 4
+  dir_delay_us: 1
+  segments: 12
+
+axes:
+  x:
+    steps_per_mm: 80.000
+    max_rate_mm_per_min: 1000.000
+    acceleration_mm_per_sec2: 20.000
+    max_travel_mm: 400.000
+    motor0:
+      unipolar:
+        phase0_pin: gpio.12
+        phase1_pin: gpio.13
+        phase2_pin: gpio.14
+        phase3_pin: gpio.27
+        half_step: true
+
+  y:
+    steps_per_mm: 80.000
+    max_rate_mm_per_min: 1000.000
+    acceleration_mm_per_sec2: 20.000
+    max_travel_mm: 400.000
+    motor0:
+      unipolar:
+        phase0_pin: gpio.25
+        phase1_pin: gpio.26
+        phase2_pin: gpio.32
+        phase3_pin: gpio.33
+        half_step: true
+
+  z:
+    steps_per_mm: 80.000
+    max_rate_mm_per_min: 1000.000
+    acceleration_mm_per_sec2: 20.000
+    max_travel_mm: 50.000
+    motor0:
+      unipolar:
+        phase0_pin: gpio.16
+        phase1_pin: gpio.17
+        phase2_pin: gpio.18
+        phase3_pin: gpio.19
+        half_step: true
