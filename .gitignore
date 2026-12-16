@@ -1,0 +1,32 @@
+# Compilacion, binarios y entornos (Arduino / PlatformIO / ESP-IDF)
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.d
+build/
+.pio/
+.pioenvs/
+.vscode/.browse.VC.db*
+.vscode/ipch/
+
+# Simulador Wokwi (archivos temporales locales)
+wokwi-trace.vcd
+.wokwi/
+
+# Sistema operativo Windows y editores
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.bak
+*.tmp
+*.log
+*.swp
+*~
+
+# Archivos sensibles o locales (por seguridad)
+secrets.yaml
+wifi_credentials.h
+.env
