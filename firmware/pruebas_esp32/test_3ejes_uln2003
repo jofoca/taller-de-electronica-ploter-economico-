@@ -1,0 +1,65 @@
+// Prueba secuencial de 3 motores 28BYJ-48 con drivers ULN2003 en ESP32
+// Eje X: {4, 13, 14, 27}  (si mantienes gpio.12 del diagrama, reemplaza 4 por 12)
+const int X_PINS[4] = {4, 13, 14, 27};
+// Eje Y: {25, 26, 32, 33}
+const int Y_PINS[4] = {25, 26, 32, 33};
+// Eje Z: {16, 17, 18, 19}
+const int Z_PINS[4] = {16, 17, 18, 19};
+
+// Secuencia de medio paso (half-step) de 8 estados para 4 fases (IN1..IN4)
+const uint8_t HALF_STEP_SEQ[8][4] = {
+  {1, 0, 0, 0},
+  {1, 1, 0, 0},
+  {0, 1, 0, 0},
+  {0, 1, 1, 0},
+  {0, 0, 1, 0},
+  {0, 0, 1, 1},
+  {0, 0, 0, 1},
+  {1, 0, 0, 1}
+};
+
+void setAllLow(const int pins[4]) {
+  for (int p = 0; p < 4; p++) {
+    digitalWrite(pins[p], LOW);
+  }
+}
+
+void stepMotor4Pin(const int pins[4], int steps, bool dir = true, int stepDelayMs = 4) {
+  for (int s = 0; s < steps; s++) {
+    int idx = dir ? (s % 8) : (7 - (s % 8));
+    for (int p = 0; p < 4; p++) {
+      digitalWrite(pins[p], HALF_STEP_SEQ[idx][p] ? HIGH : LOW);
+    }
+    delay(stepDelayMs);
+  }
+  setAllLow(pins);
+}
+
+void setup() {
+  Serial.begin(115200);
+  const int* axes[3] = {X_PINS, Y_PINS, Z_PINS};
+
+  for (int a = 0; a < 3; a++) {
+    for (int i = 0; i < 4; i++) {
+      pinMode(axes[a][i], OUTPUT);
+      digitalWrite(axes[a][i], LOW);
+    }
+  }
+
+  delay(500);
+  Serial.println("Prueba 3 ejes ULN2003 lista: X(4,13,14,27) | Y(25,26,32,33) | Z(16,17,18,19)");
+}
+
+void loop() {
+  Serial.println("Moviendo Eje X...");
+  stepMotor4Pin(X_PINS, 128, true);
+  delay(300);
+
+  Serial.println("Moviendo Eje Y...");
+  stepMotor4Pin(Y_PINS, 128, true);
+  delay(300);
+
+  Serial.println("Moviendo Eje Z...");
+  stepMotor4Pin(Z_PINS, 64, true);
+  delay(500);
+}
